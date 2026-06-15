@@ -1,0 +1,117 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+             x:Class="ClientTeacher.Views.AddEditGroupPage"
+             x:DataType="vm:AddEditGroupPageViewModel">
+
+	<Design.DataContext>
+		<vm:AddEditGroupPageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="CornerRadius" Value="20"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="20,12"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#4F46E5"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#3730A3"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="RenderTransform" Value="none"/>
+		</Style>
+
+		<Style Selector="Button.SecondaryButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="20,12"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+
+		<Style Selector="Button.SecondaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="Button.SecondaryButton:pressed /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="RenderTransform" Value="none"/>
+		</Style>
+
+		<Style Selector="TextBox.InputField">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="14,12"/>
+			<Setter Property="FontSize" Value="14"/>
+		</Style>
+		<Style Selector="TextBox.InputField:focus">
+			<Setter Property="BorderBrush" Value="#6366F1"/>
+			<Setter Property="BorderThickness" Value="2"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid Background="#F8FAFC">
+		<Border Classes="Card" Width="500" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32">
+			<StackPanel Spacing="24">
+				<TextBlock Text="{Binding TitleText}" FontSize="24" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+
+				<StackPanel Spacing="8">
+					<TextBlock Text="Название группы" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<TextBox Classes="InputField" Text="{Binding GroupName, Mode=TwoWay}" Watermark="Введите название группы"/>
+				</StackPanel>
+
+				<StackPanel Spacing="8">
+					<TextBlock Text="Описание" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<TextBox Classes="InputField" Text="{Binding GroupDescription, Mode=TwoWay}" Watermark="Введите описание группы" AcceptsReturn="True" Height="80"/>
+				</StackPanel>
+
+				<Grid ColumnDefinitions="*, *" ColumnSpacing="12">
+					<Button Grid.Column="1"
+                            Content="Отмена"
+                            Classes="SecondaryButton"
+                            Command="{Binding CancelCommand}"/>
+					<Button Grid.Column="0"
+                            Content="Сохранить"
+                            Classes="PrimaryButton"
+                            Command="{Binding SaveCommand}"/>
+				</Grid>
+
+				<TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#EF4444"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

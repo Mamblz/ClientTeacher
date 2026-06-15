@@ -1,0 +1,223 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+             x:Class="ClientTeacher.Views.MessagePage"
+             x:DataType="vm:MessagePageViewModel">
+
+	<Design.DataContext>
+		<vm:MessagePageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Button.MenuButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="16,12"/>
+			<Setter Property="Margin" Value="0,2"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+		</Style>
+		<Style Selector="Button.MenuButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+		<Style Selector="Button.MenuButton.Active /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#EEF2FF"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="ListBoxItem.TabItem">
+			<Setter Property="Padding" Value="16,8"/>
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="CornerRadius" Value="20"/>
+			<Setter Property="Margin" Value="0,0,8,0"/>
+		</Style>
+		<Style Selector="ListBoxItem.TabItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="TextBlock.Foreground" Value="White"/>
+		</Style>
+
+		<Style Selector="Button.ChatButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Padding" Value="12"/>
+			<Setter Property="Margin" Value="0,2"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		</Style>
+		<Style Selector="Button.ChatButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F8FAFC"/>
+		</Style>
+
+		<Style Selector="TextBox.MessageInput">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="12,10"/>
+		</Style>
+		<Style Selector="Button.SendButton">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid ColumnDefinitions="280, 320, *">
+		<Border Grid.Column="0" Background="White" BorderBrush="#F1F5F9" BorderThickness="0,0,1,0">
+			<DockPanel Margin="24,32">
+				<StackPanel DockPanel.Dock="Top" Spacing="40">
+					<StackPanel Orientation="Horizontal" Spacing="12" Margin="8,0">
+						<Border Width="36" Height="36" CornerRadius="10" Background="#6366F1">
+							<TextBlock Text="TA" Foreground="White" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<TextBlock Text="Teacher Assistant" VerticalAlignment="Center" FontSize="18"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Spacing="24">
+						<StackPanel Spacing="4">
+							<TextBlock Text="МЕНЮ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToDashboardCommand}" Content="Дашборд"/>
+
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToCoursesCommand}" Content="Курсы и группы"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToStudentsCommand}" Content="Студенты"/>
+
+							<Button Classes="MenuButton" Command="{Binding NavigateToLessonsCommand}" Content="Задания"/>
+						</StackPanel>
+
+						<StackPanel Spacing="4">
+							<TextBlock Text="ИНСТРУМЕНТЫ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton Active" Command="{Binding NavigateToMessagesCommand}" Content="Сообщения"/>
+
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToSettingsCommand}" Content="Настройки"/>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+
+				<Button DockPanel.Dock="Bottom" Classes="MenuButton" Command="{Binding LogoutCommand}"
+                        Foreground="#EF4444" Margin="0,0,0,10">
+					<TextBlock Text="Выйти из аккаунта" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+				</Button>
+				<Panel/>
+			</DockPanel>
+		</Border>
+
+		<Border Grid.Column="1" Background="White" BorderBrush="#F1F5F9" BorderThickness="0,0,1,0">
+			<Grid RowDefinitions="Auto, Auto, *">
+				<TextBlock Grid.Row="0" Text="Сообщения" FontSize="20" FontWeight="Bold" Margin="24,24,24,16" Foreground="#0F172A"/>
+
+				<Border Grid.Row="1" Padding="20,0,20,16">
+					<TextBox Watermark="Поиск контактов..."
+                             Text="{Binding SearchText, Mode=TwoWay}" CornerRadius="10" Background="#F8FAFC"
+                             BorderBrush="#E2E8F0" BorderThickness="1"/>
+				</Border>
+
+				<ScrollViewer Grid.Row="2">
+					<ItemsControl ItemsSource="{Binding FilteredChats}" Margin="12,0">
+						<ItemsControl.ItemTemplate>
+							<DataTemplate>
+								<Button Classes="ChatButton"
+                                        Command="{Binding $parent[UserControl].DataContext.SelectChatCommand}"
+                                        CommandParameter="{Binding}">
+									<Grid ColumnDefinitions="Auto, *" ColumnSpacing="12">
+										<Border Width="44" Height="44" CornerRadius="22" Background="{Binding AvatarColor}">
+											<TextBlock Text="{Binding Initials}" Foreground="White"
+                                                       VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+										</Border>
+										<StackPanel Grid.Column="1" VerticalAlignment="Center">
+											<TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14" Foreground="#1E293B"/>
+											<TextBlock Text="{Binding LastMessage}" FontSize="12" Foreground="#64748B" MaxLines="1"/>
+										</StackPanel>
+										<Border Grid.Column="1" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                                Background="#EF4444" CornerRadius="10" Width="20" Height="20"
+                                                IsVisible="{Binding UnreadCount}">
+											<TextBlock Text="{Binding UnreadCount}" FontSize="10" Foreground="White"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+										</Border>
+									</Grid>
+								</Button>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+			</Grid>
+		</Border>
+
+		<Grid Grid.Column="2" Background="#F8FAFC" RowDefinitions="Auto, *, Auto">
+			<Border Grid.Row="0" Background="White" Padding="24,12" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+				<DockPanel>
+					<StackPanel Orientation="Horizontal" Spacing="16" IsVisible="{Binding SelectedChat, Converter={x:Static ObjectConverters.IsNotNull}}">
+						<Border Width="40" Height="40" CornerRadius="20" Background="{Binding SelectedChat.AvatarColor}">
+							<TextBlock Text="{Binding SelectedChat.Initials}" Foreground="White"
+                                       VerticalAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+						</Border>
+						<StackPanel VerticalAlignment="Center">
+							<TextBlock Text="{Binding SelectedChat.Name}" FontWeight="Bold" FontSize="16" Foreground="#1E293B"/>
+							<TextBlock Text="В сети" FontSize="12" Foreground="#22C55E"/>
+						</StackPanel>
+					</StackPanel>
+
+					<ListBox Background="Transparent" BorderThickness="0" HorizontalAlignment="Right" VerticalAlignment="Center">
+						<ListBox.ItemsPanel>
+							<ItemsPanelTemplate>
+								<StackPanel Orientation="Horizontal"/>
+							</ItemsPanelTemplate>
+						</ListBox.ItemsPanel>
+					</ListBox>
+				</DockPanel>
+			</Border>
+
+			<ScrollViewer Grid.Row="1" Padding="24,0,24,20" Name="ChatScrollViewer">
+				<ItemsControl ItemsSource="{Binding Messages}"
+							  Name="MessagesItemsControl"
+							  VerticalAlignment="Bottom">
+					<ItemsControl.ItemTemplate>
+						<DataTemplate>
+							<Border Margin="0,6" HorizontalAlignment="{Binding Alignment}">
+								<StackPanel Spacing="4" HorizontalAlignment="{Binding Alignment}">
+									<Border Background="{Binding BubbleColor}"
+											CornerRadius="18"
+											Padding="16,12"
+											MaxWidth="500"
+											ClipToBounds="True"
+											BoxShadow="0 2 4 0 #08000000">
+										<TextBlock Text="{Binding Text}"
+                                                   FontSize="14"
+                                                   Foreground="{Binding TextColor}"
+                                                   TextWrapping="Wrap"/>
+									</Border>
+									<TextBlock Text="{Binding Time}"
+                                                   FontSize="10"
+                                                   Foreground="#94A3B8"
+                                                   Margin="4,0"
+                                                   HorizontalAlignment="{Binding Alignment}"/>
+								</StackPanel>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+
+			<Border Grid.Row="2" Background="White" Padding="24" BorderBrush="#F1F5F9" BorderThickness="0,1,0,0">
+				<Grid ColumnDefinitions="*, Auto" ColumnSpacing="16">
+					<TextBox Classes="MessageInput"
+                             Text="{Binding NewMessage, Mode=TwoWay}"
+                             Watermark="Напишите сообщение..." />
+					<Button Grid.Column="1" Content="➤" Classes="SendButton"
+                            Command="{Binding SendMessageCommand}"
+                            Width="44" Height="44" CornerRadius="22"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"/>
+				</Grid>
+			</Border>
+		</Grid>
+	</Grid>
+</UserControl>

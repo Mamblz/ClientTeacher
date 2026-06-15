@@ -1,0 +1,134 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+             x:Class="ClientTeacher.AuthPage"
+             x:DataType="vm:AuthPageViewModel">
+
+	<Design.DataContext>
+		<vm:AuthPageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="TextBox">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="14,14"/>
+			<Setter Property="FontSize" Value="15"/>
+		</Style>
+		<Style Selector="TextBox:focus /template/ Border#PART_BorderElement">
+			<Setter Property="BorderBrush" Value="#6366F1"/>
+			<Setter Property="BorderThickness" Value="2"/>
+			<Setter Property="Background" Value="White"/>
+		</Style>
+		<Style Selector="Button.Primary">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="24,16"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="FontSize" Value="16"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid Background="#F8FAFC">
+		<Canvas IsHitTestVisible="False">
+			<Ellipse Fill="#EEF2FF" Width="800" Height="800" Canvas.Right="-300" Canvas.Top="-200"/>
+		</Canvas>
+
+		<Grid ColumnDefinitions="*, 500" MaxWidth="1200" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+			<StackPanel Grid.Column="0" Spacing="40" Margin="0,0,80,0" VerticalAlignment="Center">
+				<StackPanel Orientation="Horizontal" Spacing="16">
+					<Border Width="52" Height="52" CornerRadius="14" Background="#6366F1">
+						<TextBlock Text="TA" Foreground="White" FontWeight="Bold" FontSize="26"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+					</Border>
+					<TextBlock Text="Teacher Assistant" FontSize="32" FontWeight="Bold"
+                               Foreground="#0F172A" VerticalAlignment="Center"/>
+				</StackPanel>
+
+				<TextBlock Text="Профессиональная среда для управления образовательным процессом."
+                           FontSize="48" FontWeight="ExtraBold" Foreground="#1E293B"
+                           TextWrapping="Wrap" LineHeight="58"/>
+
+				<TextBlock Text="Все инструменты для проверки заданий, мониторинга успеваемости и общения со студентами в одном приложении."
+                           FontSize="20" Foreground="#64748B" TextWrapping="Wrap"
+                           LineHeight="32" Margin="0"/>
+
+				<UniformGrid Columns="2">
+					<StackPanel Orientation="Horizontal" Spacing="14" Margin="0,15">
+						<TextBlock Text="✦" Foreground="#6366F1" FontWeight="Bold" FontSize="18"/>
+						<TextBlock Text="Умная проверка" FontSize="16" Foreground="#475569"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="14" Margin="0,15">
+						<TextBlock Text="✦" Foreground="#6366F1" FontWeight="Bold" FontSize="18"/>
+						<TextBlock Text="Аналитика групп" FontSize="16" Foreground="#475569"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="14" Margin="0,15">
+						<TextBlock Text="✦" Foreground="#6366F1" FontWeight="Bold" FontSize="18"/>
+						<TextBlock Text="Быстрая связь" FontSize="16" Foreground="#475569"/>
+					</StackPanel>
+					<StackPanel Orientation="Horizontal" Spacing="14" Margin="0,15">
+						<TextBlock Text="✦" Foreground="#6366F1" FontWeight="Bold" FontSize="18"/>
+						<TextBlock Text="Тайм-менеджмент" FontSize="16" Foreground="#475569"/>
+					</StackPanel>
+				</UniformGrid>
+			</StackPanel>
+
+			<Border Grid.Column="1" Background="White" CornerRadius="32"
+                    Padding="60,80">
+				<StackPanel Spacing="40">
+					<StackPanel Spacing="12">
+						<TextBlock Text="Вход в систему" FontSize="28" FontWeight="Bold"
+                                   Foreground="#0F172A" HorizontalAlignment="Center"/>
+						<TextBlock Text="Введите ваши учетные данные" FontSize="16"
+                                   Foreground="#64748B" HorizontalAlignment="Center"/>
+					</StackPanel>
+
+					<StackPanel Spacing="28">
+						<StackPanel Spacing="10">
+							<TextBlock Text="Email адрес" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#334155" Margin="4,0"/>
+							<TextBox Text="{Binding Login, Mode=TwoWay}" Watermark="name@university.com"/>
+						</StackPanel>
+
+						<StackPanel Spacing="10">
+							<TextBlock Text="Пароль" FontSize="14" FontWeight="SemiBold"
+                                       Foreground="#334155" Margin="4,0"/>
+							<TextBox Text="{Binding Password, Mode=TwoWay}" Watermark="••••••••" PasswordChar="●"/>
+						</StackPanel>
+
+						<Border Background="#FFF1F2" CornerRadius="12" Padding="16" BorderBrush="#FECACA" BorderThickness="1"
+                                IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+							<Grid ColumnDefinitions="Auto, *">
+								<TextBlock Text="✕" Foreground="#E11D48" FontWeight="Bold" Margin="0,0,12,0"/>
+								<TextBlock Grid.Column="1" Text="{Binding ErrorMessage}" Foreground="#BE123C"
+                                           FontSize="13" TextWrapping="Wrap" VerticalAlignment="Center"/>
+							</Grid>
+						</Border>
+
+						<Panel Margin="0,15,0,0">
+							<Button Classes="Primary" Command="{Binding LoginCommand}"
+                                    IsVisible="{Binding !IsLoading}" Height="56" Content="Войти в личный кабинет"/>
+
+							<Border IsVisible="{Binding IsLoading}" Background="#6366F1" CornerRadius="10" Height="56">
+								<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+									<ProgressBar IsIndeterminate="True" Width="22" Height="22" Foreground="White"/>
+									<TextBlock Text="Авторизация..." Foreground="White" VerticalAlignment="Center"
+                                               FontSize="15" FontWeight="Medium"/>
+								</StackPanel>
+							</Border>
+						</Panel>
+					</StackPanel>
+				</StackPanel>
+			</Border>
+		</Grid>
+	</Grid>
+</UserControl>

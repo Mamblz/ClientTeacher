@@ -1,0 +1,239 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+             x:Class="ClientTeacher.CoursePage"
+             x:DataType="vm:CoursePageViewModel">
+
+	<Design.DataContext>
+		<vm:CoursePageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Button.MenuButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="16,12"/>
+			<Setter Property="Margin" Value="0,2"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+					<BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+		<Style>
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+		<Style Selector="Button.MenuButton.Active">
+			<Setter Property="Background" Value="#EEF2FF"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="CornerRadius" Value="20"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="16,10"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+		</Style>
+		<Style >
+			<Setter Property="Background" Value="#4F46E5"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+
+		<Style Selector="TextBox.SearchBox">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="12,10"/>
+			<Setter Property="FontSize" Value="14"/>
+		</Style>
+
+		<Style Selector="Button.ActionLink">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Padding" Value="8,4"/>
+			<Setter Property="CornerRadius" Value="6"/>
+		</Style>
+		<Style Selector="Button.ActionLink:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#EEF2FF"/>
+			<Setter Property="Foreground" Value="#4F46E5"/>
+		</Style>
+		<Style Selector="Button.ActionLink.Danger">
+			<Setter Property="Foreground" Value="#EF4444"/>
+		</Style>
+		<Style Selector="Button.ActionLink.Danger:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#FEF2F2"/>
+			<Setter Property="Foreground" Value="#DC2626"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid ColumnDefinitions="280, *">
+		<Border Grid.Column="0" Background="White" BorderBrush="#F1F5F9" BorderThickness="0,0,1,0">
+			<DockPanel Margin="24,32">
+				<StackPanel DockPanel.Dock="Top" Spacing="40">
+					<StackPanel Orientation="Horizontal" Spacing="12" Margin="8,0">
+						<Border Width="36" Height="36" CornerRadius="10" Background="#6366F1">
+							<TextBlock Text="TA" Foreground="White" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<TextBlock Text="Teacher Assistant" VerticalAlignment="Center" FontSize="18"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Spacing="24">
+						<StackPanel Spacing="4">
+							<TextBlock Text="МЕНЮ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToDashboardCommand}" Content="Дашборд"/>
+
+							<Button Classes="MenuButton Active" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToCoursesCommand}" Content="Курсы и группы"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToStudentsCommand}" Content="Студенты"/>
+
+							<Button Classes="MenuButton" Command="{Binding NavigateToAssignmentsCommand}" Content="Задания"/>
+						</StackPanel>
+
+						<StackPanel Spacing="4">
+							<TextBlock Text="ИНСТРУМЕНТЫ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToMessagesCommand}" Content="Сообщения"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToSettingsCommand}" Content="Настройки"/>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+
+				<Button DockPanel.Dock="Bottom" Classes="MenuButton" Command="{Binding LogoutCommand}"
+                        Foreground="#EF4444" Margin="0,0,0,10">
+					<TextBlock Text="Выйти из аккаунта" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+				</Button>
+				<Panel/>
+			</DockPanel>
+		</Border>
+
+		<Grid Grid.Column="1" Background="#F8FAFC" RowDefinitions="Auto, *">
+			<Border Grid.Row="0" Background="White" Height="80" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+				<Grid Margin="40,0">
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock Text="Панель управления" FontSize="14" Foreground="#64748B"/>
+						<TextBlock Text="Курсы и группы" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="16">
+						<Border Background="#F8FAFC" CornerRadius="10" Padding="16,8" BorderBrush="#F1F5F9" BorderThickness="1">
+							<TextBlock Text="{Binding CurrentDate}" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="#475569" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+					</StackPanel>
+				</Grid>
+			</Border>
+
+			<Grid Grid.Row="1" IsVisible="{Binding IsLoading}">
+				<Border Background="#FFFFFF" Opacity="0.9"/>
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+					<ProgressBar IsIndeterminate="True" Width="240" Height="4" Foreground="#6366F1"/>
+					<TextBlock Text="Загрузка списка..." FontSize="14" Foreground="#6366F1" Margin="0,10,0,0"/>
+				</StackPanel>
+			</Grid>
+
+			<ScrollViewer Grid.Row="1" IsVisible="{Binding !IsLoading}">
+				<StackPanel Margin="40,32" Spacing="24">
+
+					<Grid ColumnDefinitions="*, *">
+						<Border Grid.Column="0" Classes="Card" Margin="0,0,12,0" Padding="28">
+							<StackPanel Spacing="24">
+								<Grid>
+									<TextBlock Text="Список курсов" FontSize="18" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+									<Button Content="Создать курс" Classes="PrimaryButton" IsVisible="{Binding IsAdmin}"
+											HorizontalAlignment="Right" Command="{Binding CreateCourseCommand}"/>
+								</Grid>
+
+								<TextBox Classes="SearchBox" Watermark="Поиск..." Text="{Binding CourseSearchText, Mode=TwoWay}"/>
+
+								<ItemsControl ItemsSource="{Binding FilteredCourses}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate x:DataType="vm:CourseWithStats">
+											<Border Padding="0,16" BorderBrush="#F8FAFC" BorderThickness="0,0,0,1">
+												<Grid ColumnDefinitions="*, Auto">
+													<StackPanel Grid.Column="0" Spacing="4">
+														<TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+														<TextBlock Text="{Binding Description}" FontSize="12" Foreground="#64748B" TextWrapping="Wrap" MaxLines="1"/>
+														<TextBlock Text="{Binding ModulesCount, StringFormat='Модулей: {0}'}" FontSize="11" Foreground="#94A3B8" Margin="0,4,0,0"/>
+													</StackPanel>
+
+													<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+																IsVisible="{Binding $parent[UserControl].((vm:CoursePageViewModel)DataContext).IsAdmin}">
+														<Button Content="Редактировать" Classes="ActionLink"
+                                                                Command="{Binding $parent[ItemsControl].DataContext.EditCourseCommand}"
+                                                                CommandParameter="{Binding}"/>
+														<Button Content="Удалить" Classes="ActionLink Danger"
+                                                                Command="{Binding $parent[ItemsControl].DataContext.DeleteCourseCommand}"
+                                                                CommandParameter="{Binding}"/>
+													</StackPanel>
+												</Grid>
+											</Border>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+						</Border>
+
+						<Border Grid.Column="1" Classes="Card" Margin="12,0,0,0" Padding="28">
+							<StackPanel Spacing="24">
+								<Grid>
+									<TextBlock Text="Список групп" FontSize="18" FontWeight="Bold" Foreground="#1E293B" VerticalAlignment="Center"/>
+									<Button Content="Создать группу" Classes="PrimaryButton" IsVisible="{Binding IsAdmin}"
+											HorizontalAlignment="Right" Command="{Binding CreateGroupCommand}"/>
+								</Grid>
+
+								<TextBox Classes="SearchBox" Watermark="Поиск..." Text="{Binding GroupSearchText, Mode=TwoWay}"/>
+
+								<ItemsControl ItemsSource="{Binding FilteredGroups}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate x:DataType="vm:GroupWithStats">
+											<Border Padding="0,16" BorderBrush="#F8FAFC" BorderThickness="0,0,0,1">
+												<Grid ColumnDefinitions="*, Auto">
+													<StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+														<TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+														<TextBlock Text="{Binding StudentsCount, StringFormat='Студентов: {0}'}" FontSize="12" Foreground="#64748B"/>
+													</StackPanel>
+
+													<StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center"
+																IsVisible="{Binding $parent[UserControl].((vm:CoursePageViewModel)DataContext).IsAdmin}">
+														<Button Content="Редактировать" Classes="ActionLink"
+                                                                Command="{Binding $parent[ItemsControl].DataContext.EditGroupCommand}"
+                                                                CommandParameter="{Binding}"/>
+														<Button Content="Удалить" Classes="ActionLink Danger"
+                                                                Command="{Binding $parent[ItemsControl].DataContext.DeleteGroupCommand}"
+                                                                CommandParameter="{Binding}"/>
+													</StackPanel>
+												</Grid>
+											</Border>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+						</Border>
+					</Grid>
+
+				</StackPanel>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</UserControl>

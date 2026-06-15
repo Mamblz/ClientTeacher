@@ -1,0 +1,325 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+             x:Class="ClientTeacher.Views.LessonsPage"
+             x:DataType="vm:LessonsPageViewModel">
+
+	<Design.DataContext>
+		<vm:LessonsPageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Button.MenuButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="16,12"/>
+			<Setter Property="Margin" Value="0,2"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+		</Style>
+		<Style Selector="Button.MenuButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+		<Style Selector="Button.MenuButton.Active /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#EEF2FF"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="20,10"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="13"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+		</Style>
+
+		<Style Selector="Button.SecondaryButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="12,8"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+		</Style>
+
+		<Style Selector="Button.DangerButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#EF4444"/>
+			<Setter Property="Padding" Value="12,8"/>
+			<Setter Property="CornerRadius" Value="8"/>
+			<Setter Property="FontSize" Value="12"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderBrush" Value="#FEE2E2"/>
+			<Setter Property="BorderThickness" Value="1"/>
+		</Style>
+
+		<Style Selector="TextBox.SearchBox">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="12"/>
+			<Setter Property="Padding" Value="14,10"/>
+		</Style>
+
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="CornerRadius" Value="20"/>
+			<Setter Property="BoxShadow" Value="0 4 20 0 #05000000"/>
+		</Style>
+
+		<Style Selector="ComboBox">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="10"/>
+		</Style>
+
+		<Style Selector="TabControl">
+			<Setter Property="Padding" Value="0"/>
+			<Setter Property="Background" Value="Transparent"/>
+		</Style>
+		<Style Selector="TabItem">
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="Padding" Value="24,12"/>
+			<Setter Property="Margin" Value="0,0,8,0"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="MinHeight" Value="40"/>
+			<Setter Property="VerticalContentAlignment" Value="Center"/>
+			<Setter Property="Template">
+				<ControlTemplate>
+					<Border Name="PART_LayoutRoot"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="10"
+                            Padding="{TemplateBinding Padding}">
+						<ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+					</Border>
+				</ControlTemplate>
+			</Setter>
+		</Style>
+		<Style Selector="TabItem:pointerover /template/ Border#PART_LayoutRoot">
+			<Setter Property="Background" Value="#F1F5F9"/>
+		</Style>
+		<Style Selector="TabItem:selected">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+		<Style Selector="TabItem:selected /template/ Border#PART_LayoutRoot">
+			<Setter Property="Background" Value="#6366F1"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid ColumnDefinitions="280, *">
+		<Border Grid.Column="0" Background="White" BorderBrush="#F1F5F9" BorderThickness="0,0,1,0">
+			<DockPanel Margin="24,32">
+				<StackPanel DockPanel.Dock="Top" Spacing="40">
+					<StackPanel Orientation="Horizontal" Spacing="12" Margin="8,0">
+						<Border Width="36" Height="36" CornerRadius="10" Background="#6366F1">
+							<TextBlock Text="TA" Foreground="White" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<TextBlock Text="Teacher Assistant" VerticalAlignment="Center" FontSize="18"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Spacing="24">
+						<StackPanel Spacing="4">
+							<TextBlock Text="МЕНЮ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToDashboardCommand}" Content="Дашборд"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToCoursesCommand}" Content="Курсы и группы"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToStudentsCommand}" Content="Студенты"/>
+							<Button Classes="MenuButton Active" Command="{Binding NavigateToLessonsCommand}" Content="Задания"/>
+						</StackPanel>
+
+						<StackPanel Spacing="4">
+							<TextBlock Text="ИНСТРУМЕНТЫ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8" Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToMessagesCommand}" Content="Сообщения"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToSettingsCommand}" Content="Настройки"/>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+
+				<Button DockPanel.Dock="Bottom" Classes="MenuButton" Command="{Binding LogoutCommand}" Foreground="#EF4444" Margin="0,0,0,10">
+					<TextBlock Text="Выйти из аккаунта" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+				</Button>
+				<Panel/>
+			</DockPanel>
+		</Border>
+
+		<Grid Grid.Column="1" Background="#F8FAFC" RowDefinitions="Auto, *">
+			<Border Grid.Row="0" Background="White" Height="80" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+				<Grid Margin="40,0">
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock Text="Управление обучением" FontSize="14" Foreground="#64748B"/>
+						<TextBlock Text="Задания и уроки" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+					<StackPanel HorizontalAlignment="Right" VerticalAlignment="Center">
+						<Border Background="#F8FAFC" CornerRadius="10" Padding="16,8" BorderBrush="#F1F5F9" BorderThickness="1">
+							<TextBlock Text="{Binding CurrentDate}" FontSize="13" FontWeight="SemiBold" Foreground="#475569"/>
+						</Border>
+					</StackPanel>
+				</Grid>
+			</Border>
+
+			<ScrollViewer Grid.Row="1">
+				<StackPanel Margin="40,32" Spacing="24">
+
+					<Border Classes="Card" Padding="24">
+						<StackPanel Spacing="12">
+							<TextBlock Text="Выберите учебный курс" FontSize="14" FontWeight="SemiBold" Foreground="#334155"/>
+							<ComboBox ItemsSource="{Binding Courses}"
+                                      SelectedItem="{Binding SelectedCourse}"
+                                      DisplayMemberBinding="{Binding Title}"
+                                      PlaceholderText="Список курсов..."
+                                      Width="400" HorizontalAlignment="Left"/>
+						</StackPanel>
+					</Border>
+
+					<TabControl>
+						<TabItem Header="Уроки">
+							<Border Classes="Card" Padding="24" Margin="0,12,0,0">
+								<StackPanel Spacing="20">
+									<Grid ColumnDefinitions="*, Auto">
+										<TextBlock Text="Материалы курса" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+										<Button Grid.Column="1" Content="Добавить урок" Classes="PrimaryButton"
+                                                Command="{Binding CreateLessonCommand}"
+                                                IsVisible="{Binding CanManageContent}"/>
+									</Grid>
+
+									<TextBox Classes="SearchBox" Watermark="Поиск по названию урока..."
+                                             Text="{Binding LessonSearchText, Mode=TwoWay}"
+                                             IsVisible="{Binding SelectedCourse, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+
+									<ItemsControl ItemsSource="{Binding FilteredLessons}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Border Padding="16" Margin="0,0,0,12" Background="#FBFCFE" CornerRadius="12" BorderBrush="#F1F5F9" BorderThickness="1">
+													<Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="12">
+														<StackPanel Grid.Column="0" Spacing="6">
+															<TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+															<TextBlock Text="{Binding Content}" FontSize="12" Foreground="#64748B" TextWrapping="Wrap" MaxLines="1"/>
+														</StackPanel>
+
+														<StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12"
+                                                                    IsVisible="{Binding $parent[UserControl].((vm:LessonsPageViewModel)DataContext).CanManageContent}">
+															<Button Content="Изменить" Classes="SecondaryButton"
+                                                                    Command="{Binding $parent[ItemsControl].DataContext.EditLessonCommand}"
+                                                                    CommandParameter="{Binding}"/>
+															<Button Content="Удалить" Classes="DangerButton"
+                                                                    Command="{Binding $parent[ItemsControl].DataContext.DeleteLessonCommand}"
+                                                                    CommandParameter="{Binding}"/>
+														</StackPanel>
+													</Grid>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+
+									<TextBlock Text="Выберите курс для загрузки данных" HorizontalAlignment="Center" Foreground="#94A3B8" Margin="0,20"
+                                               IsVisible="{Binding SelectedCourse, Converter={x:Static ObjectConverters.IsNull}}"/>
+								</StackPanel>
+							</Border>
+						</TabItem>
+
+						<TabItem Header="Задания">
+							<Border Classes="Card" Padding="24" Margin="0,12,0,0">
+								<StackPanel Spacing="20">
+									<Grid ColumnDefinitions="*, Auto">
+										<TextBlock Text="Практические задания" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+										<Button Grid.Column="1" Content="Создать задание" Classes="PrimaryButton"
+                                                Command="{Binding CreateAssignmentCommand}"
+                                                IsVisible="{Binding CanManageContent}"/>
+									</Grid>
+
+									<ItemsControl ItemsSource="{Binding FilteredAssignments}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Border Padding="16" Margin="0,0,0,12" Background="#FBFCFE" CornerRadius="12" BorderBrush="#F1F5F9" BorderThickness="1">
+													<Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="12">
+														<StackPanel Spacing="4">
+															<TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" Foreground="#1E293B"/>
+															<TextBlock Text="{Binding MaxScore, StringFormat='Максимум: {0} баллов'}" FontSize="11" Foreground="#64748B"/>
+														</StackPanel>
+
+														<StackPanel Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="12"
+                                                                    IsVisible="{Binding $parent[UserControl].((vm:LessonsPageViewModel)DataContext).CanManageContent}">
+															<Button Content="Изменить" Classes="SecondaryButton"
+                                                                    Command="{Binding $parent[ItemsControl].DataContext.EditAssignmentCommand}"
+                                                                    CommandParameter="{Binding}"/>
+															<Button Content="Удалить" Classes="DangerButton"
+                                                                    Command="{Binding $parent[ItemsControl].DataContext.DeleteAssignmentCommand}"
+                                                                    CommandParameter="{Binding}"/>
+														</StackPanel>
+													</Grid>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+								</StackPanel>
+							</Border>
+						</TabItem>
+
+						<TabItem Header="Проверка" IsVisible="{Binding CanManageContent}">
+							<Border Classes="Card" Padding="24" Margin="0,12,0,0">
+								<StackPanel Spacing="20">
+									<TextBlock Text="Работы, ожидающие проверки" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+
+									<ItemsControl ItemsSource="{Binding PendingSubmissions}">
+										<ItemsControl.ItemTemplate>
+											<DataTemplate>
+												<Border Padding="20" Margin="0,0,0,16" Background="#FBFCFE" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1">
+													<Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="12">
+														<Grid ColumnDefinitions="*, Auto">
+															<StackPanel Spacing="4">
+																<TextBlock Text="{Binding StudentName}" FontWeight="Bold" FontSize="16" Foreground="#1E293B"/>
+																<TextBlock Text="{Binding AssignmentTitle}" FontSize="13" Foreground="#6366F1"/>
+															</StackPanel>
+															<TextBlock Grid.Column="1" Text="{Binding SubmittedAt, StringFormat='{}{0:dd.MM.yyyy HH:mm}'}"
+                                                                       FontSize="12" Foreground="#94A3B8" VerticalAlignment="Top"/>
+														</Grid>
+
+														<Border Grid.Row="1" Background="#F8FAFC" Padding="12" CornerRadius="8" BorderBrush="#F1F5F9" BorderThickness="1">
+															<TextBlock Text="{Binding FormattedAnswer}" TextWrapping="Wrap" FontFamily="Consolas, Monospace" FontSize="13"/>
+														</Border>
+
+														<Grid Grid.Row="2" ColumnDefinitions="160, *, Auto" ColumnSpacing="12">
+															<TextBox Classes="SearchBox" Watermark="Баллы" Text="{Binding NewScore, Mode=TwoWay}" />
+															<TextBox Grid.Column="1" Classes="SearchBox" Watermark="Комментарий..." Text="{Binding TeacherComment, Mode=TwoWay}" />
+															<Button Grid.Column="2" Content="Оценить" Classes="PrimaryButton"
+																	Command="{Binding $parent[ItemsControl].DataContext.ApproveSubmissionCommand}"
+																	CommandParameter="{Binding}"/>
+														</Grid>
+													</Grid>
+												</Border>
+											</DataTemplate>
+										</ItemsControl.ItemTemplate>
+									</ItemsControl>
+
+									<StackPanel IsVisible="{Binding !PendingSubmissions.Count}" Spacing="10" Margin="0,40">
+										<TextBlock Text="Заданий для проверки не найдено" HorizontalAlignment="Center" Foreground="#94A3B8" FontSize="16"/>
+										<TextBlock Text="Все студенты молодцы!" HorizontalAlignment="Center" Foreground="#CBD5E1" FontSize="13"/>
+									</StackPanel>
+								</StackPanel>
+							</Border>
+						</TabItem>
+					</TabControl>
+				</StackPanel>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</UserControl>

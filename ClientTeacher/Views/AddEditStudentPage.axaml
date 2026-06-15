@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="600"
+             x:Class="ClientTeacher.Views.AddEditStudentPage"
+             x:DataType="vm:AddEditStudentPageViewModel">
+
+	<Design.DataContext>
+		<vm:AddEditStudentPageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="CornerRadius" Value="20"/>
+			<Setter Property="BoxShadow" Value="0 4 20 0 #05000000"/>
+		</Style>
+
+		<Style Selector="Button.PrimaryButton">
+			<Setter Property="Background" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="White"/>
+			<Setter Property="Padding" Value="20,12"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderThickness" Value="0"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+		<Style Selector="Button.PrimaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#4F46E5"/>
+			<Setter Property="Foreground" Value="White"/>
+		</Style>
+
+		<Style Selector="Button.SecondaryButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="20,12"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="SemiBold"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="HorizontalContentAlignment" Value="Center"/>
+			<Setter Property="Cursor" Value="Hand"/>
+		</Style>
+		<Style Selector="Button.SecondaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#6366F1"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="TextBox.InputField">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="14,12"/>
+			<Setter Property="FontSize" Value="14"/>
+		</Style>
+		<Style Selector="TextBox.InputField:focus /template/ Border#PART_BorderElement">
+			<Setter Property="BorderBrush" Value="#6366F1"/>
+			<Setter Property="BorderThickness" Value="2"/>
+			<Setter Property="Background" Value="White"/>
+		</Style>
+
+		<Style Selector="ComboBox">
+			<Setter Property="Background" Value="#F8FAFC"/>
+			<Setter Property="BorderBrush" Value="#E2E8F0"/>
+			<Setter Property="BorderThickness" Value="1"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="Padding" Value="12,10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+		</Style>
+
+		<Style Selector="CheckBox">
+			<Setter Property="Foreground" Value="#1E293B"/>
+			<Setter Property="FontSize" Value="14"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid Background="#F8FAFC">
+		<Border Classes="Card" Width="550" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="32">
+			<StackPanel Spacing="24">
+				<TextBlock Text="{Binding TitleText}" FontSize="24" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+
+				<StackPanel Spacing="8">
+					<TextBlock Text="ФИО" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<TextBox Classes="InputField" Text="{Binding FullName, Mode=TwoWay}" Watermark="Введите полное имя"/>
+				</StackPanel>
+
+				<StackPanel Spacing="8">
+					<TextBlock Text="Email" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<TextBox Classes="InputField" Text="{Binding Email, Mode=TwoWay}" Watermark="student@example.com"/>
+				</StackPanel>
+
+				<StackPanel Spacing="8" IsVisible="{Binding !IsEditMode}">
+					<TextBlock Text="Пароль" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<TextBox Classes="InputField"
+							 Text="{Binding Password, Mode=TwoWay}"
+							 Watermark="Введите пароль"/>
+				</StackPanel>
+
+				<StackPanel Spacing="8" IsVisible="{Binding IsEditMode}">
+					<TextBlock Text="Новый пароль" FontSize="12" FontWeight="SemiBold" Foreground="#64748B"/>
+					<TextBox Classes="InputField"
+							 Text="{Binding NewPassword, Mode=TwoWay}"
+							 Watermark="Оставьте пустым, чтобы не менять"/>
+				</StackPanel>
+
+				<StackPanel Spacing="8">
+					<TextBlock Text="Группа" FontSize="13" FontWeight="SemiBold" Foreground="#334155"/>
+					<ComboBox ItemsSource="{Binding Groups}"
+                              SelectedItem="{Binding SelectedGroup}"
+                              DisplayMemberBinding="{Binding Name}"
+                              PlaceholderText="Выберите группу"/>
+				</StackPanel>
+
+				<CheckBox Content="Активен" IsChecked="{Binding IsActive, Mode=TwoWay}"/>
+
+				<Grid ColumnDefinitions="*, *" ColumnSpacing="12" Margin="0,10,0,0">
+					<Button Grid.Column="0"
+                            Content="Сохранить"
+                            Classes="PrimaryButton"
+                            Command="{Binding SaveCommand}"/>
+					<Button Grid.Column="1"
+                            Content="Отмена"
+                            Classes="SecondaryButton"
+                            Command="{Binding CancelCommand}"/>
+				</Grid>
+
+				<TextBlock Text="{Binding ErrorMessage}"
+                           Foreground="#EF4444"
+                           FontSize="12"
+                           HorizontalAlignment="Center"
+                           IsVisible="{Binding ErrorMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+			</StackPanel>
+		</Border>
+	</Grid>
+</UserControl>

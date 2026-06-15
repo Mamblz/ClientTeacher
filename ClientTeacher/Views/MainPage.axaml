@@ -1,0 +1,238 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:ClientTeacher.ViewModels"
+             xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
+             mc:Ignorable="d" d:DesignWidth="1400" d:DesignHeight="900"
+             x:Class="ClientTeacher.MainPage"
+             x:DataType="vm:MainPageViewModel">
+
+	<Design.DataContext>
+		<vm:MainPageViewModel />
+	</Design.DataContext>
+
+	<UserControl.Styles>
+		<Style Selector="Button.MenuButton">
+			<Setter Property="Background" Value="Transparent"/>
+			<Setter Property="Foreground" Value="#64748B"/>
+			<Setter Property="Padding" Value="16,12"/>
+			<Setter Property="Margin" Value="0,2"/>
+			<Setter Property="HorizontalAlignment" Value="Stretch"/>
+			<Setter Property="CornerRadius" Value="10"/>
+			<Setter Property="FontSize" Value="14"/>
+			<Setter Property="FontWeight" Value="Medium"/>
+			<Setter Property="Transitions">
+				<Transitions>
+					<BrushTransition Property="Background" Duration="0:0:0.2"/>
+					<BrushTransition Property="Foreground" Duration="0:0:0.2"/>
+				</Transitions>
+			</Setter>
+		</Style>
+		<Style Selector="Button.MenuButton:pointerover /template/ ContentPresenter">
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+		<Style Selector="Button.MenuButton.Active">
+			<Setter Property="Background" Value="#EEF2FF"/>
+			<Setter Property="Foreground" Value="#6366F1"/>
+		</Style>
+
+		<Style Selector="Border.Card">
+			<Setter Property="Background" Value="White"/>
+			<Setter Property="CornerRadius" Value="20"/>
+			<Setter Property="BoxShadow" Value="0 4 12 0 #0A000000"/>
+		</Style>
+
+		<Style Selector="ProgressBar">
+			<Setter Property="Foreground" Value="#6366F1"/>
+			<Setter Property="Background" Value="#F1F5F9"/>
+			<Setter Property="CornerRadius" Value="4"/>
+		</Style>
+	</UserControl.Styles>
+
+	<Grid ColumnDefinitions="280, *">
+		<Border Grid.Column="0" Background="White" BorderBrush="#F1F5F9" BorderThickness="0,0,1,0">
+			<DockPanel Margin="24,32">
+				<StackPanel DockPanel.Dock="Top" Spacing="40">
+					<StackPanel Orientation="Horizontal" Spacing="12" Margin="8,0">
+						<Border Width="36" Height="36" CornerRadius="10" Background="#6366F1">
+							<TextBlock Text="TA" Foreground="White" FontWeight="Bold" FontSize="16"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<TextBlock Text="Teacher Assistant" VerticalAlignment="Center" FontSize="18"
+                                   FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Spacing="24">
+						<StackPanel Spacing="4">
+							<TextBlock Text="МЕНЮ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton Active" Command="{Binding NavigateToDashboardCommand}" Content="Дашборд"/>
+
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToCoursesCommand}" Content="Курсы и группы"/>
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToStudentsCommand}" Content="Студенты"/>
+
+							<Button Classes="MenuButton" Command="{Binding NavigateToAssignmentsCommand}" Content="Задания"/>
+						</StackPanel>
+
+						<StackPanel Spacing="4">
+							<TextBlock Text="ИНСТРУМЕНТЫ" FontSize="11" FontWeight="Bold" Foreground="#94A3B8"
+                                       Margin="12,0,0,8" LetterSpacing="1"/>
+							<Button Classes="MenuButton" Command="{Binding NavigateToMessagesCommand}" Content="Сообщения"/>
+
+							<Button Classes="MenuButton" IsVisible="{Binding IsAdmin}" Command="{Binding NavigateToSettingsCommand}" Content="Настройки"/>
+						</StackPanel>
+					</StackPanel>
+				</StackPanel>
+
+				<Button DockPanel.Dock="Bottom" Classes="MenuButton" Command="{Binding LogoutCommand}"
+                        Foreground="#EF4444" Margin="0,0,0,10">
+					<TextBlock Text="Выйти из аккаунта" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+				</Button>
+				<Panel/>
+			</DockPanel>
+		</Border>
+
+		<Grid Grid.Column="1" Background="#F8FAFC" RowDefinitions="Auto, *">
+			<Border Grid.Row="0" Background="White" Height="80" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+				<Grid Margin="40,0">
+					<StackPanel VerticalAlignment="Center">
+						<TextBlock Text="Добро пожаловать обратно!" FontSize="14" Foreground="#64748B"/>
+						<TextBlock Text="{Binding UserInfo}" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+					</StackPanel>
+
+					<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Spacing="16">
+						<Border Background="#F8FAFC" CornerRadius="10" Padding="16,8" BorderBrush="#F1F5F9" BorderThickness="1" MinWidth="120">
+							<TextBlock Text="{Binding CurrentDate}" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="#475569" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+						</Border>
+						<Border Width="44" Height="44" CornerRadius="12" Background="#6366F1">
+							<TextBlock Text="{Binding UserInitials, FallbackValue=JD}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       FontWeight="Bold" Foreground="White"/>
+						</Border>
+					</StackPanel>
+				</Grid>
+			</Border>
+
+			<Grid Grid.Row="1" IsVisible="{Binding IsLoading}">
+				<Border Background="#FFFFFF" Opacity="0.9"/>
+				<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+					<ProgressBar IsIndeterminate="True" Width="240" Height="4"/>
+					<TextBlock Text="Загрузка данных..." FontSize="14" Foreground="#667EEA" Margin="0,10,0,0"/>
+				</StackPanel>
+			</Grid>
+
+			<ScrollViewer Grid.Row="1" IsVisible="{Binding !IsLoading}">
+				<StackPanel Margin="40,32" Spacing="24">
+
+					<Grid ColumnDefinitions="*, *, *, *">
+						<Border Grid.Column="0" Classes="Card" Margin="0,0,10,0" Padding="24">
+							<StackPanel Spacing="12">
+								<TextBlock Text="Курсы" FontSize="13" Foreground="#64748B" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="{Binding TotalCourses}" FontSize="32" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+								<TextBlock Text="+2 за этот месяц" FontSize="12" Foreground="#10B981" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+						<Border Grid.Column="1" Classes="Card" Margin="10,0" Padding="24">
+							<StackPanel Spacing="12">
+								<TextBlock Text="Студенты" FontSize="13" Foreground="#64748B" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="{Binding TotalStudents}" FontSize="32" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+								<TextBlock Text="Активные группы" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+						<Border Grid.Column="2" Classes="Card" Margin="10,0" Padding="24">
+							<StackPanel Spacing="12">
+								<TextBlock Text="На проверке" FontSize="13" Foreground="#64748B" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="{Binding PendingAssignments}" FontSize="32" FontWeight="Bold" Foreground="#6366F1" HorizontalAlignment="Center"/>
+								<TextBlock Text="Требуют внимания" FontSize="12" Foreground="#F59E0B" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+						<Border Grid.Column="3" Classes="Card" Margin="10,0,0,0" Padding="24">
+							<StackPanel Spacing="12">
+								<TextBlock Text="Ср. балл" FontSize="13" Foreground="#64748B" FontWeight="Bold" HorizontalAlignment="Center"/>
+								<TextBlock Text="{Binding AverageScore}" FontSize="32" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+								<TextBlock Text="Общий рейтинг" FontSize="12" Foreground="#6366F1" HorizontalAlignment="Center"/>
+							</StackPanel>
+						</Border>
+					</Grid>
+
+					<Grid ColumnDefinitions="2*, 1*">
+						<Border Grid.Column="0" Classes="Card" Margin="0,0,12,0" Padding="28">
+							<StackPanel Spacing="24">
+								<TextBlock Text="Динамика успеваемости" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+								<lvc:CartesianChart
+									Series="{Binding StudentActivitySeries}"
+									XAxes="{Binding XAxes}"
+									YAxes="{Binding YAxes}"
+									Height="320"/>
+							</StackPanel>
+						</Border>
+
+						<Border Grid.Column="1" Classes="Card" Margin="12,0,0,0" Padding="28">
+							<StackPanel Spacing="24">
+								<TextBlock Text="Распределение оценок" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+								<lvc:PieChart
+									Series="{Binding GradeDistributionSeries}"
+									Height="320"
+									LegendPosition="Bottom"
+									InitialRotation="-90"/>
+							</StackPanel>
+						</Border>
+					</Grid>
+
+					<Grid ColumnDefinitions="1.5*, 1*">
+						<Border Grid.Column="0" Classes="Card" Margin="0,0,12,0" Padding="28">
+							<StackPanel Spacing="24">
+								<Grid>
+									<TextBlock Text="Очередь проверки" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+									<Button Content="Смотреть все" Foreground="#6366F1" Background="Transparent"
+											Command="{Binding NavigateToAssignmentsCommand}"
+											HorizontalAlignment="Right" FontSize="13" FontWeight="SemiBold"/>
+								</Grid>
+								<ItemsControl ItemsSource="{Binding RecentAssignments}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate x:DataType="vm:RecentAssignment">
+											<Border Padding="0,16" BorderBrush="#F8FAFC" BorderThickness="0,0,0,1">
+												<Grid ColumnDefinitions="*, Auto">
+													<StackPanel Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+														<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#1E293B"/>
+														<TextBlock Text="{Binding StudentName}" FontSize="12" Foreground="#64748B"/>
+													</StackPanel>
+													<Border Grid.Column="1" CornerRadius="6" Padding="10,5" Background="#F1F5F9" VerticalAlignment="Center">
+														<TextBlock Text="{Binding Status}" FontSize="11" FontWeight="Bold"
+																   Foreground="{Binding StatusColor}"
+																   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+													</Border>
+												</Grid>
+											</Border>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+						</Border>
+
+						<Border Grid.Column="1" Classes="Card" Margin="12,0,0,0" Padding="28">
+							<StackPanel Spacing="24">
+								<TextBlock Text="Завершение курсов" FontSize="18" FontWeight="Bold" Foreground="#1E293B"/>
+								<ItemsControl ItemsSource="{Binding ActiveCourses}">
+									<ItemsControl.ItemTemplate>
+										<DataTemplate x:DataType="vm:ActiveCourse">
+											<StackPanel Margin="0,0,0,20">
+												<Grid Margin="0,0,0,10">
+													<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" Foreground="#334155"/>
+													<TextBlock Text="{Binding Progress}" HorizontalAlignment="Right" FontSize="13" Foreground="#64748B"/>
+												</Grid>
+												<ProgressBar Value="{Binding ProgressValue}" Height="8" Maximum="100"/>
+											</StackPanel>
+										</DataTemplate>
+									</ItemsControl.ItemTemplate>
+								</ItemsControl>
+							</StackPanel>
+						</Border>
+					</Grid>
+				</StackPanel>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
+</UserControl>
